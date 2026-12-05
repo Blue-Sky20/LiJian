@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# 运行数据（本地历史与配置）
+data/
+
+# PyInstaller
+build/
+dist/
+*.spec
+
+# 虚拟环境
+.venv/
+venv/
+
+# 编辑器/工具产物
+.trae-html-share-packages/

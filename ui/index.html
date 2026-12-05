@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>理笺 LiJian</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="seal"><span>理笺</span></div>
+    <div class="wordmark">
+      <h1>理笺</h1>
+      <p>LIJIAN · 论文归箧</p>
+    </div>
+  </div>
+  <nav class="topnav">
+    <button id="btn-target" class="navbtn">目标目录</button>
+    <button id="btn-history" class="navbtn">历史撤回</button>
+    <button id="btn-settings" class="navbtn">设置</button>
+  </nav>
+</header>
+
+<main class="main">
+
+  <!-- 空状态：画卷初展 -->
+  <section id="dropzone" class="dropzone" tabindex="0">
+    <span class="corner tl"></span><span class="corner tr"></span>
+    <span class="corner bl"></span><span class="corner br"></span>
+    <svg class="mountains" viewBox="0 0 800 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path d="M0 220 L120 90 L210 170 L330 60 L450 190 L560 110 L680 200 L800 130 L800 220 Z" fill="#1E1E1E" opacity="0.05"/>
+      <path d="M0 220 L180 140 L300 200 L470 120 L640 210 L800 170 L800 220 Z" fill="#1E1E1E" opacity="0.04"/>
+    </svg>
+    <div class="dz-inner">
+      <p class="dz-title">拖入论文 PDF，或点击选取</p>
+      <p class="dz-sub">自动识别标题 · 重命名 · 建夹归档 · 可一键撤回</p>
+    </div>
+  </section>
+
+  <!-- 队列工作区 -->
+  <section id="workspace" class="workspace hidden">
+    <div class="modebar">
+      <div class="capsule" id="mode-capsule">
+        <button class="cap" data-mode="folder">建夹归档<small>移入同名夹</small></button>
+        <button class="cap" data-mode="rename">仅重命名</button>
+      </div>
+      <div class="modebar-right">
+        <span id="outdir-label" class="outdir" title=""></span>
+        <button id="btn-clear-done" class="textbtn">清空已完成</button>
+      </div>
+    </div>
+    <ul id="queue" class="queue"></ul>
+  </section>
+
+</main>
+
+<!-- 冲突处理条 -->
+<div id="conflict-bar" class="conflict-bar hidden">
+  <span id="conflict-text"></span>
+  <button id="btn-conflict-skip" class="textbtn">全部跳过</button>
+  <button id="btn-conflict-suffix" class="textbtn strong">追加编号 (2)</button>
+</div>
+
+<!-- 底部悬浮操作栏 -->
+<div id="actionbar" class="actionbar hidden">
+  <span id="count-label" class="count"></span>
+  <button id="btn-exec" class="sealbtn">落印归档</button>
+</div>
+
+<!-- 遮罩 -->
+<div id="mask" class="mask hidden"></div>
+
+<!-- 设置抽屉 -->
+<aside id="drawer-settings" class="drawer">
+  <header class="drawer-head">
+    <h2>设置</h2>
+    <button class="textbtn drawer-close" data-close>收起</button>
+  </header>
+  <div class="drawer-body">
+    <section class="field">
+      <label>统一归档根目录</label>
+      <div class="row">
+        <input id="cfg-outdir" type="text" readonly placeholder="默认：各 PDF 所在目录">
+        <button id="btn-pick-outdir" class="textbtn">选取</button>
+      </div>
+      <button id="btn-clear-outdir" class="textbtn subtle">恢复默认</button>
+    </section>
+
+    <section class="field">
+      <label>命名格式</label>
+      <select id="cfg-template">
+        <option value="{title}">{title}</option>
+        <option value="year_title">[{year}] {title}</option>
+      </select>
+    </section>
+
+    <section class="field">
+      <label class="checkline">
+        <input id="cfg-notes" type="checkbox">
+        <span>建夹归档时同步生成阅读笔记 notes.md</span>
+      </label>
+    </section>
+
+    <hr class="sep">
+
+    <section class="field">
+      <label class="checkline">
+        <input id="cfg-llm-on" type="checkbox">
+        <span>启用大模型兜底识别（第四级）</span>
+      </label>
+    </section>
+    <section class="field">
+      <label>Base URL</label>
+      <input id="cfg-llm-url" type="text" placeholder="https://api.openai.com/v1">
+    </section>
+    <section class="field">
+      <label>API Key</label>
+      <input id="cfg-llm-key" type="password" placeholder="sk-...">
+    </section>
+    <section class="field">
+      <label>Model Name</label>
+      <input id="cfg-llm-model" type="text" placeholder="gpt-4o-mini">
+    </section>
+
+    <button id="btn-save-cfg" class="sealbtn small">保存设置</button>
+  </div>
+</aside>
+
+<!-- 历史抽屉 -->
+<aside id="drawer-history" class="drawer">
+  <header class="drawer-head">
+    <h2>历史撤回</h2>
+    <button class="textbtn drawer-close" data-close>收起</button>
+  </header>
+  <div class="drawer-body">
+    <button id="btn-undo-last" class="sealbtn small">撤回上次操作</button>
+    <ul id="history-list" class="history-list"></ul>
+  </div>
+</aside>
+
+<div id="toasts" class="toasts"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
